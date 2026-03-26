@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support — Rumble Chat Muter</title>
+  <meta name="description" content="Get help with Rumble Chat Muter. Report bugs, find answers to common questions, and learn how to fix selector issues if Rumble updates their chat.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 56px;
+    }
+
+    .page-hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-top: 14px;
+      margin-bottom: 12px;
+    }
+
+    .page-hero p {
+      font-size: 17px;
+      color: var(--text2);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    /* ── Report issue CTA ── */
+    .report-box {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 12px;
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 64px;
+    }
+
+    .report-icon { font-size: 40px; flex-shrink: 0; }
+
+    .report-text h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .report-text p {
+      font-size: 14px;
+      color: var(--text2);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── FAQ ── */
+    .faq-section { margin-bottom: 64px; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .faq-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 18px 22px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background 0.1s;
+    }
+
+    .faq-q:hover { background: rgba(255,255,255,0.02); }
+
+    .faq-arrow {
+      font-size: 12px;
+      color: var(--text3);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    .faq-a {
+      display: none;
+      padding: 0 22px 18px;
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.7;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item.open .faq-a { display: block; }
+
+    .faq-a p { margin-bottom: 10px; }
+    .faq-a p:last-child { margin-bottom: 0; }
+
+    .faq-a code {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .faq-a ul {
+      margin: 8px 0 10px 16px;
+    }
+
+    .faq-a li { margin-bottom: 6px; }
+
+    /* ── Selector fix guide ── */
+    .fix-guide {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 64px;
+    }
+
+    .fix-guide-header {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .fix-guide-header-icon { font-size: 28px; flex-shrink: 0; }
+
+    .fix-guide-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .fix-guide-header p {
+      font-size: 13px;
+      color: var(--text2);
+    }
+
+    .fix-steps {
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      counter-reset: fix-steps;
+    }
+
+    .fix-step {
+      display: flex;
+      gap: 16px;
+      counter-increment: fix-steps;
+    }
+
+    .fix-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(126,184,247,0.08);
+      border: 1px solid rgba(126,184,247,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .fix-step-content { flex: 1; }
+
+    .fix-step-content strong {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .fix-step-content p {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .fix-step-content code {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .code-block {
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-top: 12px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: #aaaacc;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+
+    .code-block .key { color: var(--accent); }
+    .code-block .str { color: #88cc88; }
+    .code-block .comment { color: var(--text3); font-style: italic; }
+
+    @media (max-width: 600px) {
+      .report-box { flex-direction: column; padding: 24px; }
+      .fix-guide-header { flex-direction: column; padding: 20px; }
+      .fix-steps { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🔇</div>
+      <span class="nav-logo-name">Rumble Chat Muter</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="support.html" class="nav-link active">Support</a>
+      <a href="privacy.html" class="nav-link">Privacy</a>
+      <a href="https://chromewebstore.google.com" class="nav-cta" target="_blank" rel="noopener">Get Extension →</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="page-hero fade-up">
+    <span class="badge badge-blue">Support</span>
+    <h1>How can we help?</h1>
+    <p>Find answers to common questions, or report a bug directly on GitHub. We aim to respond within a few days.</p>
+  </div>
+
+  <!-- Report issue CTA -->
+  <div class="report-box fade-up fade-up-1">
+    <span class="report-icon">🐛</span>
+    <div class="report-text">
+      <h2>Found a bug or broken selector?</h2>
+      <p>Report it on GitHub Issues. Include what happened, what you expected, and which browser/version you're using. If the extension stopped working after a Rumble update, the fix is usually quick — see the guide below.</p>
+      <a href="https://github.com/sweenytod/rumble-chat-muter-site/issues/new" class="btn btn-primary" target="_blank" rel="noopener" style="display:inline-flex; font-size:13px; padding: 8px 18px;">
+        Open an Issue on GitHub →
+      </a>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq-section fade-up fade-up-2">
+    <div class="section-label">Common questions</div>
+    <div class="section-title">FAQ</div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          The extension stopped working after a Rumble update. What do I do?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>Rumble occasionally changes the HTML class names in their chat, which breaks the selector the extension uses to find usernames. This is the most common issue and is usually an easy fix. See the "How to fix broken selectors" guide below — it takes about 2 minutes.</p>
+          <p>You can also <a href="https://github.com/sweenytod/rumble-chat-muter-site/issues/new" target="_blank">open a GitHub issue</a> and we'll push a selector update.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          I muted someone but I can still see some of their messages.
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>Messages that loaded <em>before</em> you clicked Mute will still be visible — the extension only hides new messages going forward. To clear them, reload the page. All future messages from that user will be hidden immediately.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I check if the extension is working correctly?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>Open Chrome DevTools on any Rumble stream (press <code>F12</code>, then click the <strong>Console</strong> tab). About 5 seconds after the page loads, you'll see one of two messages:</p>
+          <p>✅ <code>[Rumble Chat Muter] Selectors OK — container found, X message rows...</code> — everything is working.</p>
+          <p>⚠️ <code>[Rumble Chat Muter] One or more selectors failed...</code> — followed by a table showing exactly what broke and what to fix.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Will my mute list sync across my devices?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>Not automatically — mutes are stored locally on the device where you installed the extension. To move your list to another device, use the <strong>Export</strong> button in the extension popup to download a JSON file, then <strong>Import</strong> it on the other device.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Does this work on Edge as well as Chrome?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>Yes. Edge is built on the same Chromium engine as Chrome and supports all Chrome extensions natively. Install it from the Microsoft Edge Add-ons store for the best experience, or you can load it manually in developer mode using the same zip file.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can muted users tell they've been muted?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>No. Muting is entirely local — it only affects what you see in your browser. The muted user's messages still appear normally for everyone else. They have no idea.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Does the extension collect any of my data?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>No. Your mute list is stored locally using Chrome's built-in storage API only. Nothing is ever transmitted to any server. There are no analytics, no tracking, and no servers of any kind. See the <a href="privacy.html">full privacy policy</a> for complete details.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Selector fix guide -->
+  <section class="fade-up fade-up-3">
+    <div class="section-label">Advanced</div>
+    <div class="section-title">How to fix broken selectors</div>
+
+    <div class="fix-guide">
+      <div class="fix-guide-header">
+        <span class="fix-guide-header-icon">🔧</span>
+        <div>
+          <h2>When Rumble updates their chat HTML</h2>
+          <p>This guide is for when the extension stops finding usernames after a Rumble site update. It takes about 2 minutes to fix.</p>
+        </div>
+      </div>
+
+      <div class="fix-steps">
+        <div class="fix-step">
+          <div class="fix-step-num">1</div>
+          <div class="fix-step-content">
+            <strong>Open a Rumble stream with chat visible</strong>
+            <p>Any live stream works. Make sure the chat panel is open and showing messages.</p>
+          </div>
+        </div>
+
+        <div class="fix-step">
+          <div class="fix-step-num">2</div>
+          <div class="fix-step-content">
+            <strong>Right-click a username → Inspect</strong>
+            <p>This opens DevTools with the username element highlighted. Note the class name on the element — something like <code>.chat-history--username</code> or whatever Rumble is now using.</p>
+          </div>
+        </div>
+
+        <div class="fix-step">
+          <div class="fix-step-num">3</div>
+          <div class="fix-step-content">
+            <strong>Click up the DOM to find the message row</strong>
+            <p>In DevTools, click the parent elements upward from the username until you find the element wrapping the entire message (usually a <code>&lt;li&gt;</code> or a <code>&lt;div&gt;</code> with a distinctive class). Note that class name too.</p>
+          </div>
+        </div>
+
+        <div class="fix-step">
+          <div class="fix-step-num">4</div>
+          <div class="fix-step-content">
+            <strong>Open <code>content.js</code> and update the SELECTORS object</strong>
+            <p>At the top of the file, find the <code>SELECTORS</code> object and <strong>prepend</strong> the new class names to the front of each array. Keep the old ones as fallbacks.</p>
+            <div class="code-block">
+<span class="key">const</span> SELECTORS = {<br>
+&nbsp;&nbsp;<span class="key">messageRow</span>: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">'.rumbles-new-row-class'</span>, <span class="comment">// ← add new one here</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">'.chat-history--row'</span>,    <span class="comment">// existing ones stay</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">'.chat-history--item'</span>,<br>
+&nbsp;&nbsp;],<br>
+&nbsp;&nbsp;<span class="key">username</span>: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">'.rumbles-new-username-class'</span>, <span class="comment">// ← add new one here</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">'.chat-history--username'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">'.chat--username'</span>,<br>
+&nbsp;&nbsp;],<br>
+}
+            </div>
+          </div>
+        </div>
+
+        <div class="fix-step">
+          <div class="fix-step-num">5</div>
+          <div class="fix-step-content">
+            <strong>Reload the extension and test</strong>
+            <p>Go to <code>chrome://extensions</code>, click the ↻ refresh icon on the Rumble Chat Muter card, then reload your Rumble tab. Check the console for the ✅ confirmation message.</p>
+          </div>
+        </div>
+
+        <div class="fix-step">
+          <div class="fix-step-num">6</div>
+          <div class="fix-step-content">
+            <strong>Report it so others get the fix too</strong>
+            <p>Open a <a href="https://github.com/sweenytod/rumble-chat-muter-site/issues/new" target="_blank">GitHub issue</a> with the new class names and we'll push a proper update for everyone.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="index.html" class="footer-logo">🔇 Rumble Chat Muter</a>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <p class="footer-copy">Free to use. Built for Rumble viewers who just want a peaceful chat.</p>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
